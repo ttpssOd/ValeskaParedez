@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Subredes IP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">IP</div>
+        <div>
+          <h1>Subnet Pro</h1>
+          <p>Verificador de direcciones IP</p>
+        </div>
+      </div>
+
+      <section class="card class-card">
+        <h2>1. Clase de IP</h2>
+
+        <div class="radio-grid">
+          <label>
+            <input type="radio" name="clase" value="A">
+            <span>Clase A</span>
+          </label>
+
+          <label>
+            <input type="radio" name="clase" value="B">
+            <span>Clase B</span>
+          </label>
+
+          <label>
+            <input type="radio" name="clase" value="C">
+            <span>Clase C</span>
+          </label>
+        </div>
+
+        <div class="range-box">
+          <div>
+            <small>Rango inicial</small>
+            <input id="rangoInicial" disabled>
+          </div>
+
+          <div>
+            <small>Rango final</small>
+            <input id="rangoFinal" disabled>
+          </div>
+        </div>
+      </section>
+
+      <section class="card info-card">
+        <h2>Estado</h2>
+        <p id="estado">Seleccione una clase para empezar.</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <h2>Calculadora de Subredes</h2>
+          <p>Ingrese una IP válida, seleccione la cantidad de redes y genere los cálculos.</p>
+        </div>
+
+        <button id="reiniciar" class="btn btn-light">Reiniciar</button>
+      </header>
+
+      <section class="cards-grid">
+        <div class="card input-card">
+          <h2>2. Ingresar dirección IP</h2>
+
+          <div class="ip-row">
+            <input class="octeto" id="o1" maxlength="3" disabled placeholder="000">
+            <span>.</span>
+            <input class="octeto" id="o2" maxlength="3" disabled placeholder="000">
+            <span>.</span>
+            <input class="octeto" id="o3" maxlength="3" disabled placeholder="000">
+            <span>.</span>
+            <input class="octeto" id="o4" maxlength="3" disabled placeholder="000">
+          </div>
+
+          <button id="validar" class="btn btn-primary" disabled>Validar IP</button>
+        </div>
+
+        <div class="card generate-card">
+          <h2>3. Generar subredes</h2>
+
+          <label for="cantidad">Cantidad de redes</label>
+          <input id="cantidad" maxlength="4" disabled placeholder="Ej: 4">
+
+          <button id="generar" class="btn btn-success" disabled>Generar cálculo</button>
+        </div>
+
+        <div class="card summary-card">
+          <h2>Dirección validada</h2>
+
+          <div class="summary-item">
+            <span>IP</span>
+            <strong id="ipResumen">---</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Clase</span>
+            <strong id="claseResumen">---</strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Máscara base</span>
+            <strong id="mascaraResumen">---</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results-card">
+        <div class="results-head">
+          <h2>Resultados del cálculo</h2>
+          <button id="limpiar" class="btn btn-danger" disabled>Limpiar tabla</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Subred</th>
+                <th>Primera IP válida</th>
+                <th>Última IP válida</th>
+                <th>Broadcast</th>
+                <th>Máscara</th>
+                <th>Salto</th>
+                <th>Puerta enlace</th>
+              </tr>
+            </thead>
+            <tbody id="tablaResultados">
+              <tr>
+                <td colspan="8" class="empty">Aún no hay resultados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
